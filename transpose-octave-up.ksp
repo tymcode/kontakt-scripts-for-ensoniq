@@ -1,18 +1,23 @@
 {******************************************************************************
-  EPS-16+ one-octave-up (instrument script)
+  Transpose incoming MIDI up one octave — instrument script (Kontakt 8)
 
-  Paste into Kontakt's Script Editor (wrench icon on an instrument) or load
-  from your scripts folder.
+  Paste into Kontakt's Script Editor: Edit instrument (wrench) → Script slot.
+  Or load from your Kontakt scripts folder.
 
-  Transposes every incoming note up by 12 semitones, clamped to MIDI 0..127.
+  Transposes every incoming note by +12 semitones, clamped to MIDI 0..127.
 
-  MIDI device names from macOS Audio MIDI Setup ("EPS-16+", "USB Midi") are
-  not visible to KSP. To affect only this keyboard:
-    - Standalone: assign that interface to this instrument's MIDI input alone,
-      or use the multi script variant in a .nkm and route only that port.
-    - Plug-in: record/play from a track that only receives that keyboard.
+  Typical use:
+    • Kontakt 8 standalone: script on the instrument that should follow the
+      transposed range; only that slot's MIDI is affected.
+    • Reason 12: Kontakt on a track/Combinator whose MIDI input is the
+      controller you want shifted.
+    • Digital Performer 11: Kontakt on a track with that track's MIDI input
+      set to the same controller.
 
-  Requires: Kontakt with KSP (Kontakt 5+).
+  For raw MIDI before all instruments in a multi, use transpose-octave-up-
+  multi.ksp instead (see its header).
+
+  Requires: Kontakt with KSP (tested with Kontakt 8; compatible with 5+).
 ******************************************************************************}
 
 on init

@@ -1,19 +1,25 @@
 {******************************************************************************
-  EPS-16+ one-octave-up (MULTI script — raw MIDI before instruments)
+  Transpose incoming MIDI up one octave — MULTI script (Kontakt 8)
 
-  Open the Multi, click "KSP" in the multi header, paste this script, save to:
+  Open a Multi → KSP in the multi header → paste. Optional save path:
   .../Native Instruments/Kontakt/presets/multiscripts/
 
-  Transposes Note On / Note Off / Note On vel 0 / Poly Aftertouch note bytes
-  up by 12 semitones (clamped 0..127).
+  Transposes Note On, Note Off, Note-on velocity 0, and Poly Aftertouch
+  note bytes by +12 semitones (clamped 0..127).
 
-  $MIDI_CHANNEL in a multi is 0..63 (4 Kontakt MIDI ports × 16 channels).
-  Set $PORT_FILTER to 0–3 to only transpose one Kontakt input port, or -1
-  for all ports. In Kontakt standalone: Options → MIDI → assign "USB Midi"
-  to Port A only, set $PORT_FILTER := 0, and use only the EPS on that cable
-  so other gear on other ports is unchanged.
+  $MIDI_CHANNEL is 0..63 (four Kontakt MIDI input ports × 16 channels).
+  $PORT_FILTER: 0 = Port A, 1 = B, 2 = C, 3 = D, -1 = all ports. In
+  standalone, Options → MIDI assigns hardware to Port A–D; match
+  $PORT_FILTER when only one port should be transposed.
 
-  Device display names ("EPS-16+", "USB Midi") are not available in KSP.
+  Typical use:
+    • Kontakt 8 standalone: one port per cable or merge; filter with
+      $PORT_FILTER so other ports pass through unchanged.
+    • Reason / DP: multis are less common; prefer the instrument script on
+      a per-track Kontakt unless you deliberately drive one multi from
+      several sources.
+
+  Requires: Kontakt with KSP (tested with Kontakt 8; compatible with 5+).
 ******************************************************************************}
 
 on init

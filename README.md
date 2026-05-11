@@ -13,20 +13,20 @@ Paste into Kontakt’s script editor, or copy into your Kontakt `scripts` / `pre
 
 ## Kontakt 8: standalone vs Reason 12 vs Digital Performer 11
 
-KSP cannot read macOS Audio MIDI Setup device names; it only sees MIDI channels (and in a **multi** script, Kontakt’s four input **ports** encoded in `$MIDI_CHANNEL`). Match your keyboard by **routing**, not by name.
+Limit transpose to one controller by **MIDI routing** (which track or Kontakt port hears it). In a **multi** script, `$MIDI_CHANNEL` (0–63) encodes Kontakt’s four input **ports** and sixteen channels per port.
 
 ### Standalone
 
 - **Instrument script** (`transpose-octave-up.ksp`): open the instrument → **Edit instrument** (wrench) → **Script** slot → paste. Only that instrument’s MIDI is transposed.
-- **Multi script** (`transpose-octave-up-multi.ksp`): **File** → **Open multi** (or start from a multi) → **KSP** in the multi header → paste. Affects MIDI before all instruments in that multi. Use Kontakt **Options → MIDI** to assign your interface (for example **USB Midi**) to **Port A–D**, then set `$PORT_FILTER` in the script so only that port is transposed if you need isolation.
+- **Multi script** (`transpose-octave-up-multi.ksp`): **File** → **Open multi** (or start from a multi) → **KSP** in the multi header → paste. Affects MIDI before all instruments in that multi. In **Options → MIDI**, assign sources to **Port A–D** as needed, then set `$PORT_FILTER` in the script so only one port is transposed when you want the rest left alone.
 
 ### Reason 12
 
-Put **Kontakt** on an **instrument track** (or Combinator) whose **MIDI input** is only your EPS (or the merged port you use). Load `transpose-octave-up.ksp` on that Kontakt instance so other tracks or rack devices are unchanged.
+Put **Kontakt 8** on an **instrument track** (or Combinator) and set that device’s **MIDI input** to the controller you want transposed. Load `transpose-octave-up.ksp` on that Kontakt instance so other tracks stay untransposed.
 
 ### Digital Performer 11
 
-Assign the track’s **MIDI input** to the EPS (or the correct port/cable). Insert **Kontakt 8** on that track and use the **instrument** script on the patch that should play transposed. For a single Kontakt multi processing several MIDI streams, use the **multi** script and Kontakt’s port routing instead.
+Set the track’s **MIDI input** to the desired controller, insert **Kontakt 8**, and use the **instrument** script on the patch that should play transposed. If one Kontakt **multi** handles several streams, use the **multi** script and match `$PORT_FILTER` to Kontakt’s port layout.
 
 ## GitHub
 
