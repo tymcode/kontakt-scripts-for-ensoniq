@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+
+# Editors / OS
+*.swp
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# Kontakt / NI local paths (if you ever add build artifacts)
+*.nki.bak
+*.bak

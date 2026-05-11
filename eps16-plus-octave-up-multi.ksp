@@ -1,0 +1,48 @@
+{******************************************************************************
+  EPS-16+ one-octave-up (MULTI script — raw MIDI before instruments)
+
+  Open the Multi, click "KSP" in the multi header, paste this script, save to:
+  .../Native Instruments/Kontakt/presets/multiscripts/
+
+  Transposes Note On / Note Off / Note On vel 0 / Poly Aftertouch note bytes
+  up by 12 semitones (clamped 0..127).
+
+  $MIDI_CHANNEL in a multi is 0..63 (4 Kontakt MIDI ports × 16 channels).
+  Set $PORT_FILTER to 0–3 to only transpose one Kontakt input port, or -1
+  for all ports. In Kontakt standalone: Options → MIDI → assign "USB Midi"
+  to Port A only, set $PORT_FILTER := 0, and use only the EPS on that cable
+  so other gear on other ports is unchanged.
+
+  Device display names ("EPS-16+", "USB Midi") are not available in KSP.
+******************************************************************************}
+
+on init
+    message("")
+    declare const $SEMITONES_UP := 12
+    { 0 = Kontakt "Port A", 1 = B, 2 = C, 3 = D, -1 = all ports }
+    declare $PORT_FILTER
+    $PORT_FILTER := 0
+end on
+
+on midi_in
+    declare $port
+    declare $new_byte1
+
+    if ($PORT_FILTER # -1)
+        $port := $MIDI_CHANNEL / 16
+        if ($port # $PORT_FILTER)
+            exit
+        end if
+    end if
+
+    if ($MIDI_COMMAND = $MIDI_COMMAND_NOTE_ON or $MIDI_COMMAND = $MIDI_COMMAND_NOTE_OFF or $MIDI_COMMAND = $MIDI_COMMAND_POLY_AT)
+        $new_byte1 := $MIDI_BYTE_1 + $SEMITONES_UP
+        if ($new_byte1 > 127)
+            $new_byte1 := 127
+        end if
+        if ($new_byte1 < 0)
+            $new_byte1 := 0
+        end if
+        set_event_par($EVENT_ID, $EVENT_PAR_MIDI_BYTE_1, $new_byte1)
+    end if
+end on

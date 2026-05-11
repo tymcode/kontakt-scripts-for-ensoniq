@@ -1,0 +1,33 @@
+{******************************************************************************
+  EPS-16+ one-octave-up (instrument script)
+
+  Paste into Kontakt's Script Editor (wrench icon on an instrument) or load
+  from your scripts folder.
+
+  Transposes every incoming note up by 12 semitones, clamped to MIDI 0..127.
+
+  MIDI device names from macOS Audio MIDI Setup ("EPS-16+", "USB Midi") are
+  not visible to KSP. To affect only this keyboard:
+    - Standalone: assign that interface to this instrument's MIDI input alone,
+      or use the multi script variant in a .nkm and route only that port.
+    - Plug-in: record/play from a track that only receives that keyboard.
+
+  Requires: Kontakt with KSP (Kontakt 5+).
+******************************************************************************}
+
+on init
+    message("")
+    declare const $SEMITONES_UP := 12
+end on
+
+on note
+    declare $new_note
+    $new_note := $EVENT_NOTE + $SEMITONES_UP
+    if ($new_note > 127)
+        $new_note := 127
+    end if
+    if ($new_note < 0)
+        $new_note := 0
+    end if
+    change_note($EVENT_ID, $new_note)
+end on
