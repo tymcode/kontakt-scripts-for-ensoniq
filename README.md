@@ -1,4 +1,4 @@
-# kontakt-scripts
+# kontakt-scripts-for-ensoniq
 
 Small [KSP](https://www.native-instruments.com/en/specials/kontakt-ksp-reference-manual/) utilities for Native Instruments **Kontakt 8** (same ideas apply to other Kontakt versions).
 
@@ -30,13 +30,17 @@ Set the track’s **MIDI input** to the desired controller, insert **Kontakt 8**
 
 ## GitHub
 
-After creating an empty repository on GitHub:
+Repository: **`kontakt-scripts-for-ensoniq`**. After creating it on GitHub (or if this is already your clone):
 
 ```bash
-cd /Users/mikejennings/dev/kontakt-scripts
-git remote add origin https://github.com/YOUR_USER/kontakt-scripts.git
+cd /path/to/this/repo
+git remote add origin https://github.com/YOUR_USER/kontakt-scripts-for-ensoniq.git
 git branch -M main
 git push -u origin main
 ```
 
-Replace `YOUR_USER/kontakt-scripts` with your repo path. Use SSH remote URL instead if you prefer.
+Replace `YOUR_USER` with your GitHub username or organization. If `origin` already exists from the old name, run:
+
+`git remote set-url origin https://github.com/YOUR_USER/kontakt-scripts-for-ensoniq.git`
+
+Use an SSH remote URL instead of `https://` if you prefer.
